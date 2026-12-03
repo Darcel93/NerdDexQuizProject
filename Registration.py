@@ -9,6 +9,7 @@ def user_info(ask):
         if user_input:
             return user_input
 
+
 def user_dupe(duplicate):
     values = user_bank.values()
     usernames = [user.username for user in values]
@@ -18,7 +19,6 @@ def user_dupe(duplicate):
     return False
 
 def email_dupe(duplicate):
-    print(duplicate in user_bank)
     if duplicate in user_bank:
         print("That email is already registered. Please try a different email address.")
         return True
@@ -60,21 +60,49 @@ def names(prompt):
 
 
 
+def top_shows():
+    show_list = []
+    print("Add an animated show (up to 5), press Enter when done or to skip")
+    while len(show_list) < 5:
+        top_five = input(f"{len(show_list) + 1}. ").strip()
+        if top_five == "":
+            break
+        show_list.append(top_five)
+    return show_list
+
+
+
 def registration():
     print("\n Please Create An Account\n")
     profile_pic = user_info("Please Upload Avatar:  ")
+    top_five_animated = top_shows()
     favorite_char = user_info("Who is your favorite anime character:  ")
     first_name = names("Please Enter First Name:  ")
     last_name = names("Please Enter Last Name:  ")
     email = get_email()
     username = get_username()
     password = get_password()
-    user_register = User(profile_pic, first_name, last_name, username, password, favorite_char, email)
+    user_register = User(profile_pic, first_name, last_name, username, password, favorite_char, top_five_animated, email)
+    user_bank[user_register.email] = user_register
     return user_register
 
-while True:
-    new_nerd = registration()
-    user_bank[new_nerd.email] = new_nerd
+
+def login():
+    while True:
+        login_name = user_info("Please Enter your Username: ")
+        login_password = user_info("Please Enter your Password: ")
+        for user in user_bank.values():
+            if login_name == user.username and login_password != user.password:
+                print("Access Granted!")
+        print("Username or Password is Incorrect")
+
+
+
+
+
+
+# while True:
+# new_nerd = registration()
     # registration()
 # print(vars(user_bank[new_nerd.email]))
 
