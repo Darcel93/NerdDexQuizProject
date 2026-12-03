@@ -1,3 +1,4 @@
+import random
 
 def questions():
     quiz = {
@@ -43,18 +44,24 @@ def questions():
             "Answer": "A"
         }
     }
+
+
+    question_list  = list(quiz.keys())
+    random.shuffle(question_list)
+
+
     correct = 0
     question_num = 1
-    for q, quiz_data in quiz.items():
+    for q in question_list:
         print( f"Q{question_num}.")
         print(q)
         question_num += 1
-        for choice in quiz_data["Choices"]:
+        for choice in quiz[q]["Choices"]:
             print(choice)
         print()
         user_input = input("choose correct answer:  ").upper()
         print()
-        if user_input == quiz_data["Answer"]:
+        if user_input == quiz[q]["Answer"]:
             print("Correct!")
             print()
             correct += 1
