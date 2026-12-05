@@ -1,4 +1,3 @@
-from random import choice
 
 from Menus import Menus
 import Registration
@@ -13,19 +12,8 @@ def menu_select(prompt):
             return choice
         print("Not a valid selection!")
 
-#
-# def register_menu():
-#     if menu_select(choice) == "2":
-#         return Registration.registration()
-#     return None
-#
-# def login_menu(choice):
-#     if menu_select(choice) == "1":
-#         return Registration.login()
-#     return None
 
-
-def menus():
+def menus_main():
     choice = menu_select("\nPlease input a selection: \n")
     if choice == "1":
         login = Registration.login()
@@ -33,9 +21,7 @@ def menus():
         new_register = Registration.registration()
 
 
-
-
-
-menus()
+while True:
+    menus_main()
 
 

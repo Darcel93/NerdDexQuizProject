@@ -1,5 +1,6 @@
 
 from User import User
+import Homepage
 
 user_bank = {}
 
@@ -82,9 +83,9 @@ def registration():
     email = get_email()
     username = get_username()
     password = get_password()
-    user_register = User(profile_pic, first_name, last_name, username, password, favorite_char, top_five_animated, email)
-    user_bank[user_register.email] = user_register
-    return user_register
+    new_nerd = User(profile_pic, first_name, last_name, username, password, favorite_char, top_five_animated, email)
+    user_bank[new_nerd.email] = new_nerd
+    return new_nerd
 
 
 def login():
@@ -92,8 +93,10 @@ def login():
         login_name = user_info("Please Enter your Username: ")
         login_password = user_info("Please Enter your Password: ")
         for user in user_bank.values():
-            if login_name == user.username and login_password != user.password:
+            if login_name == user.username and login_password == user.password:
                 print("Access Granted!")
+                home = Homepage.profile_menu_select()
+                return home
         print("Username or Password is Incorrect")
 
 
@@ -101,9 +104,8 @@ def login():
 
 
 
-# while True:
-# new_nerd = registration()
-    # registration()
-# print(vars(user_bank[new_nerd.email]))
+
+
+
 
 
