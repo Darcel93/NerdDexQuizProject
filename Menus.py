@@ -1,4 +1,7 @@
-
+# So far phenomenal
+# This is perfect use of single responsibility
+# The sole purpose of this class is to display menus and that is what you are doing perfectly
+# 1000 / 100, great job :)
 class Menus:
     def main_menu(self):
         print("\nMain Menu\n")

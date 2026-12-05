@@ -2,8 +2,12 @@
 from User import User
 import Homepage
 
+# I would move this to another class
+# reason, separates responsibility
 user_bank = {}
 
+# This function is exactly the same as user_inputs in the Homepage.py
+# # See Homepage.py:10
 def user_info(ask):
     while True:
         user_input = input(ask).strip()
@@ -12,27 +16,38 @@ def user_info(ask):
 
 
 def user_dupe(duplicate):
+    # Rename the argument to something different
+    # duplicate makes it seem that there's already a duplicate
+    # could cause confusion
     values = user_bank.values()
     usernames = [user.username for user in values]
     if duplicate in usernames:
+        # The error message is good but makes it that this function is no longer reusable
         print ("Username already taken, please try again" )
         return True
     return False
 
 def email_dupe(duplicate):
+    # Rename the argument to something different
+    # duplicate makes it seem that there's already a duplicate
+    # could cause confusion
     if duplicate in user_bank:
+        # The error message is good but makes it that this function is no longer reusable
         print("That email is already registered. Please try a different email address.")
         return True
     return False
 
 def get_username():
+    # This function can be reworked to use later for example Login
     while True:
         user_id = user_info("Please Enter A Username Name:  ").lower()
+        # Please Enter A Username Name -- HAHA I missed this. I still make mistakes like these
         is_dupe = user_dupe(user_id)
         if not is_dupe:
             return user_id
 
 def get_email():
+    # This can be reused as well if cleaned up
     while True:
         user_email = user_info("Please Enter A Valid Email Address:  ").lower()
         is_dupe = email_dupe(user_email)
@@ -40,6 +55,7 @@ def get_email():
             return user_email
 
 def get_password():
+    # This is fine
     while True:
         password = user_info("Please Enter Password:  ")
         confirm = user_info("Please Confirm Password:  ")
@@ -48,11 +64,13 @@ def get_password():
         print("\nPasswords do not match! Try Again\n")
 
 def alpha(string):
+    # This is fine because I made you write it. Haha
     if not string.isalpha():
         print("Alpha Characters Only, Please Try Again")
         return True
     return False
 
+# Rename this function, it can be used for something else other than names
 def names(prompt):
     while True:
         name_value = user_info(prompt)
@@ -62,10 +80,11 @@ def names(prompt):
 
 
 def top_shows():
+    # Good solution, I like it
     show_list = []
     print("Add an animated show (up to 5), press Enter when done or to skip")
     while len(show_list) < 5:
-        top_five = input(f"{len(show_list) + 1}. ").strip()
+        top_five = input(f"{len(show_list) + 1}. ").strip() # Could have used user_info function here
         if top_five == "":
             break
         show_list.append(top_five)
@@ -74,6 +93,7 @@ def top_shows():
 
 
 def registration():
+    # Great function here, good job :)
     print("\n Please Create An Account\n")
     profile_pic = user_info("Please Upload Avatar:  ")
     top_five_animated = top_shows()
@@ -87,7 +107,10 @@ def registration():
     user_bank[new_nerd.email] = new_nerd
     return new_nerd
 
-
+# This function needs reworking
+# You've created an interconnected dependency on another function, homepage
+# No need to return homepage here at all
+# It breaks menus_main in MainMenu.py:21
 def login():
     while True:
         login_name = user_info("Please Enter your Username: ")

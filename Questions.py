@@ -48,7 +48,9 @@ quiz = {
 question_list  = list(quiz.keys())
 random.shuffle(question_list)
 
-
+# Created interconnected dependency to another function
+# No need to return homepage
+# The score should be returned instead because that will then be assigned to the current user
 def questions():
     correct = 0
     question_num = 1
@@ -69,7 +71,7 @@ def questions():
           print("Oh Brother This Guy Stinks!")
           print()
 
-    grade = (correct / len(quiz)) *100
+    grade = (correct / len(quiz)) *100 # You have grade here but you are not using it
 
     print()
     print("Final Score is:  " + f"{correct / len(quiz):.0%}")
