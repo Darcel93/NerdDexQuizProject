@@ -1,7 +1,7 @@
 
 from User import User
-import Homepage
-
+from Menus import Menus
+main_menu = Menus()
 user_bank = {}
 
 def user_info(ask):
@@ -89,17 +89,17 @@ def registration():
 
 
 def login():
+    import Homepage
     while True:
-        login_name = user_info("Please Enter your Username: ")
+        login_name = user_info("Please Enter your Username: ").lower()
         login_password = user_info("Please Enter your Password: ")
         for user in user_bank.values():
             if login_name == user.username and login_password == user.password:
                 print("Access Granted!")
-                home = Homepage.profile_menu_select()
+                home = Homepage.profile_menu_select(user)
                 return home
         print("Username or Password is Incorrect")
-
-
+        return
 
 
 

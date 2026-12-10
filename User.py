@@ -8,6 +8,8 @@ class User:
         self.email = email
         self.favorite_char = favorite_char
         self.top_five_animated = top_five_animated
+        self.bio = ""
+        self.scores = []
 
 
 

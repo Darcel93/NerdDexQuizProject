@@ -18,4 +18,6 @@ class Menus:
         print("2. Change User Name")
         print("3. Change Password")
         print("4. Update Bio")
-        print("5. Return to previous menu")
+        print("5. Update Favorite Character")
+        print("6. Update Top 5 Shows")
+        print("7. Return to previous menu")

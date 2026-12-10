@@ -20,7 +20,6 @@ def menus_main():
     elif choice == "2":
         new_register = Registration.registration()
 
-
 while True:
     menus_main()
 

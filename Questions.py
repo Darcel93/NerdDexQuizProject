@@ -1,5 +1,6 @@
 import random
 import Homepage
+import Registration
 quiz = {
     "What village is Gaara from?": {
         "Choices": ["A: Hidden Mist (Kirigakure)", "B: Hidden Leaf (Konohagakure)", "C: Hidden Cloud (Kumogakure)",
@@ -45,11 +46,12 @@ quiz = {
 }
 
 
+
 question_list  = list(quiz.keys())
 random.shuffle(question_list)
 
 
-def questions():
+def questions(user):
     correct = 0
     question_num = 1
     for q in question_list:
@@ -70,9 +72,22 @@ def questions():
           print()
 
     grade = (correct / len(quiz)) *100
-
     print()
     print("Final Score is:  " + f"{correct / len(quiz):.0%}")
-    return Homepage.profile_menu_select()
+    user.scores.append(grade)
+
+
+def quiz_scores(user):
+    if not user.scores:
+        print("No scores have been recorded")
+        return
+    average_score = sum(user.scores) / len(user.scores)
+    high_score = max(user.scores)
+    print("Your Average Score is:  " + f"{average_score:.1f}%")
+    print()
+    print("Your High Score Is:  " + f"{high_score:.1f}%")
+
+
+
 
 # questions()
