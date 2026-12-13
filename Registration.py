@@ -1,14 +1,9 @@
-
+from Inputs import Inputs
 from User import User
 from Menus import Menus
 main_menu = Menus()
 user_bank = {}
 
-def user_info(ask):
-    while True:
-        user_input = input(ask).strip()
-        if user_input:
-            return user_input
 
 
 def user_dupe(duplicate):
@@ -27,22 +22,22 @@ def email_dupe(duplicate):
 
 def get_username():
     while True:
-        user_id = user_info("Please Enter A Username Name:  ").lower()
+        user_id = Inputs.get_username_input()
         is_dupe = user_dupe(user_id)
         if not is_dupe:
             return user_id
 
 def get_email():
     while True:
-        user_email = user_info("Please Enter A Valid Email Address:  ").lower()
+        user_email = Inputs.get_email_input()
         is_dupe = email_dupe(user_email)
         if not is_dupe:
             return user_email
 
 def get_password():
     while True:
-        password = user_info("Please Enter Password:  ")
-        confirm = user_info("Please Confirm Password:  ")
+        password = Inputs.get_password_input()
+        confirm = Inputs.user_inputs("Please Confirm Password:  ")
         if password == confirm:
             return password
         print("\nPasswords do not match! Try Again\n")
@@ -53,12 +48,17 @@ def alpha(string):
         return True
     return False
 
-def names(prompt):
+def first_names():
     while True:
-        name_value = user_info(prompt)
-        if not alpha(name_value):
-            return name_value
+        firstname = Inputs.first_name_input()
+        if not alpha(firstname):
+            return firstname
 
+def last_names():
+    while True:
+        lastname = Inputs.last_name_input()
+        if not alpha(lastname):
+            return lastname
 
 
 def top_shows():
@@ -72,14 +72,13 @@ def top_shows():
     return show_list
 
 
-
 def registration():
     print("\n Please Create An Account\n")
-    profile_pic = user_info("Please Upload Avatar:  ")
+    profile_pic = Inputs.user_inputs("Please Upload Avatar:  ")
     top_five_animated = top_shows()
-    favorite_char = user_info("Who is your favorite anime character:  ")
-    first_name = names("Please Enter First Name:  ")
-    last_name = names("Please Enter Last Name:  ")
+    favorite_char = Inputs.user_inputs("Who is your favorite anime character:  ")
+    first_name = Inputs.get_username_input()
+    last_name = Inputs.last_name_input()
     email = get_email()
     username = get_username()
     password = get_password()
@@ -89,17 +88,15 @@ def registration():
 
 
 def login():
-    import Homepage
     while True:
-        login_name = user_info("Please Enter your Username: ").lower()
-        login_password = user_info("Please Enter your Password: ")
+        login_name = Inputs.get_username_input()
+        login_password = Inputs.get_password_input()
         for user in user_bank.values():
             if login_name == user.username and login_password == user.password:
                 print("Access Granted!")
-                home = Homepage.profile_menu_select(user)
-                return home
+                return user
         print("Username or Password is Incorrect")
-        return
+        return None
 
 
 

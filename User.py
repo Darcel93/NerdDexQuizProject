@@ -10,6 +10,7 @@ class User:
         self.top_five_animated = top_five_animated
         self.bio = ""
         self.scores = []
+        self.user_id = None
 
 
 

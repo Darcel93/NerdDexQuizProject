@@ -1,26 +1,27 @@
 
 from Menus import Menus
 import Registration
+import Homepage
 
-menu_main = Menus()
+menus = Menus()
 
-def menu_select(prompt):
+def application_start():
     while True:
-        menu_main.main_menu()
-        choice = input(prompt).strip()
-        if choice in ("1", "2"):
-            return choice
-        print("Not a valid selection!")
+        menus.main_menu()
+        choice = input("\nPlease input a selection: \n").strip()
+        if choice not in ("1", "2"):
+            print("Not a valid selection!")
+            continue
+        new_user = None
+        if choice == "1":
+            new_user = Registration.login()
+        elif choice == "2":
+            new_user = Registration.registration()
+        Homepage.profile_menu_select(new_user)
 
 
-def menus_main():
-    choice = menu_select("\nPlease input a selection: \n")
-    if choice == "1":
-        login = Registration.login()
-    elif choice == "2":
-        new_register = Registration.registration()
 
 while True:
-    menus_main()
+    application_start()
 
 
